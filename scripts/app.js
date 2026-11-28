@@ -1,5 +1,5 @@
 import { computed, createApp, defineComponent, onMounted, onUnmounted, ref, watch } from "vue";
-import { useAsyncTask } from "../common/vue-use-async-task.js";
+import { useAsyncTask } from "../vendor/vue-use-async-task.js";
 import { html, useFilteredStars, useStargazeStorage } from "./lib.js";
 
 // Home ---------------------------------------------------

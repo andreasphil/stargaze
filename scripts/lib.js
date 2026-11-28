@@ -1,5 +1,5 @@
 import { computed, ref, watch } from "vue";
-import createSearch, { startsWith } from "../common/js-inverted-index.js";
+import createSearch, { startsWith } from "../vendor/js-inverted-index.js";
 
 // Utils --------------------------------------------------
 

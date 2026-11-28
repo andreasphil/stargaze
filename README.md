@@ -19,6 +19,6 @@ No build step or package manager needed. Serve the folder with any static file s
 
 ## Credits
 
-- Open source packages in [common](./common)
+- Open source packages in [vendor](./vendor)
 
 Thanks 🙏

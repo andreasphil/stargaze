@@ -1,10 +1,6 @@
-<h1 align="center">
-  Stargaze ✨
-</h1>
+# Stargaze ✨
 
-<p align="center">
-  <strong>A faster way of browsing and searching your starred repositories on GitHub</strong>
-</p>
+**A faster way of browsing and searching your starred repositories on GitHub**
 
 - 👀 View your most recently starred repositories
 - ⚡️ Filter repositories by name, description, author, and language
@@ -13,19 +9,16 @@
 
 ## Usage
 
-Find the app at <https://stargaze.a13i.dev>.
+🔗 <https://stargaze.a13i.dev>
 
 ## Development
 
-Stargaze is a [Vue 3](https://vuejs.org) app based on the [Unbuild](https://github.com/andreasphil/unbuild) template. The setup doesn't use any build steps or package management. You'll need a HTTP server for serving the project during development, since features such as JavaScript modules are not supported by the file protocol. Any server will do. I like [`servor`](https://github.com/lukejacksonn/servor):
+Tools: [Vue](https://vuejs.org/)
 
-```sh
-# --browse launches a browser, --reload reloads when files change
-pnpx servor --browse --reload
-```
+No build step or package manager needed. Serve the folder with any static file server, since JavaScript modules don't work over the file protocol.
 
 ## Credits
 
-This app uses a number of open source packages found in [`common`](./common).
+- Open source packages in [common](./common)
 
 Thanks 🙏

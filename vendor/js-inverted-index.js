@@ -1,3 +1,5 @@
+// @ts-check
+
 /* -------------------------------------------------- *
  * Types                                              *
  * -------------------------------------------------- */
@@ -33,19 +35,18 @@
  */
 
 /**
- * Takes a document and returns a value that can be used for uniquely
- * identifying the document.
+ * Takes a document and returns a value that can be used for uniquely identifying the document.
  *
- * @template {Searchable} [T = any]
- * @template [U = string]
+ * @template {Searchable} [T =any]
+ * @template [U =string]
  * @callback IdentifierFn
  * @param {T} document Original document
  * @returns {U} Identifier of the document
  */
 
 /**
- * Takes a string and splits it into individual tokens. These tokens will be
- * used for building the search index.
+ * Takes a string and splits it into individual tokens. These tokens will be used for building the
+ * search index.
  *
  * @callback TokenizerFn
  * @param {string} input Source string
@@ -53,8 +54,8 @@
  */
 
 /**
- * Takes a string and returns it in a normalized format, e.g. converts it to
- * lowercase and trim leading/trailing whitespace.
+ * Takes a string and returns it in a normalized format, e.g. converts it to lowercase and trim
+ * leading/trailing whitespace.
  *
  * @callback NormalizerFn
  * @param {string} input Source string
@@ -62,10 +63,9 @@
  */
 
 /**
- * Takes and index and returns all search results for the specified term. Calls
- * to the function will also use the original indexing options. These can be
- * used for normalizing and tokenizing the search term in the same way the
- * documents in the index are in order to make matches more likely.
+ * Takes and index and returns all search results for the specified term. Calls to the function will
+ * also use the original indexing options. These can be used for normalizing and tokenizing the
+ * search term in the same way the documents in the index are in order to make matches more likely.
  *
  * @callback SearcherFn
  * @param {SearchIndex} index Index to search in
@@ -78,23 +78,23 @@
  * Specifies configuration for building a search index.
  *
  * @typedef IndexingOptions
- * @prop {IdentifierFn} identifier Strategy for extracting an ID from a document.
- * @prop {TokenizerFn} tokenizer Strategy for splitting a value of a document into tokens.
- * @prop {NormalizerFn} normalizer Strategy for normalizing the format of the tokens.
- * @prop {SearcherFn} searcher Strategy for looking up terms in the index.
- * @prop {PropPath[]} fields An array containing the properties that should be indexed.
+ * @property {IdentifierFn} identifier Strategy for extracting an ID from a document.
+ * @property {TokenizerFn} tokenizer Strategy for splitting a value of a document into tokens.
+ * @property {NormalizerFn} normalizer Strategy for normalizing the format of the tokens.
+ * @property {SearcherFn} searcher Strategy for looking up terms in the index.
+ * @property {PropPath[]} fields An array containing the properties that should be indexed.
  */
 
 /**
- * The closure returned when the search has been initialized. Contains methods
- * for interacting with the index, such as adding documents or searching.
+ * The closure returned when the search has been initialized. Contains methods for interacting with
+ * the index, such as adding documents or searching.
  *
  * @template {Searchable} T
  * @typedef Search
- * @prop {(term: string) => T[]} search
- * @prop {(documents: T[]) => void} add
- * @prop {() => SearchIndexDump} dump
- * @prop {(index: SearchIndexDump, documents: T[]) => void} hydrate
+ * @property {(term: string) => T[]} search
+ * @property {(documents: T[]) => void} add
+ * @property {() => SearchIndexDump} dump
+ * @property {(index: SearchIndexDump, documents: T[]) => void} hydrate
  */
 
 /* -------------------------------------------------- *
@@ -102,11 +102,10 @@
  * -------------------------------------------------- */
 
 /**
- * Recursively reads the value of a property from nested object structures. For
- * example:
+ * Recursively reads the value of a property from nested object structures. For example:
  *
- * getNestedProp({ a: { b: 'value' }}, 'a.b') // => 'value'
- * getNestedProp({ a: { b: 'value' }}, ['a', 'b']) // => 'value'
+ *     getNestedProp({ a: { b: "value" } }, "a.b"); // => 'value'
+ *     getNestedProp({ a: { b: "value" } }, ["a", "b"]); // => 'value'
  *
  * @param {Record<string, any>} obj
  * @param {PropPath} prop
@@ -138,8 +137,8 @@ export function intersect(...sets) {
   const b = setsCopy.shift();
   const intersection = new Set();
 
-  a.forEach((itemFromA) => {
-    if (b.has(itemFromA)) intersection.add(itemFromA);
+  a?.forEach((itemFromA) => {
+    if (b?.has(itemFromA)) intersection.add(itemFromA);
   });
 
   setsCopy.unshift(intersection);
@@ -164,6 +163,7 @@ export function idProp(prop) {
 
 /**
  * Removes leading/trailing whitespace and converts the value to lowercase.
+ *
  * @type {NormalizerFn}
  */
 export const lowercaseTrim = (input) => input?.trim().toLowerCase();
@@ -173,9 +173,9 @@ export const lowercaseTrim = (input) => input?.trim().toLowerCase();
  * -------------------------------------------------- */
 
 /**
- * Looks up all ID entries in the index for a search term. The search term is
- * split according to the provided matcher expression. If the term consists of
- * multiple words, only results containing all words are returned.
+ * Looks up all ID entries in the index for a search term. The search term is split according to the
+ * provided matcher expression. If the term consists of multiple words, only results containing all
+ * words are returned.
  *
  * @type {SearcherFn}
  */
@@ -205,15 +205,12 @@ export function regexSplit(exp) {
   return (input) => (input ? input.match(exp) || [] : []);
 }
 
-/**
- * Returns a tokenizer that splits values on word boundaries.
- */
+/** Returns a tokenizer that splits values on word boundaries. */
 export const fullWordSplit = regexSplit(/\w+/g);
 
 /**
- * Returns a tokenizer that returns the word itself as well as anything that
- * that would return true if used with `startsWith`, e.g. for dog, return d,
- * do, and dog.
+ * Returns a tokenizer that returns the word itself as well as anything that that would return true
+ * if used with `startsWith`, e.g. for dog, return d, do, and dog.
  *
  * @type {TokenizerFn}
  */
@@ -240,7 +237,7 @@ export const startsWith = (input) => {
  * Creates a new search index and returns functions for interacting with it.
  *
  * @template {Searchable} T
- * @param {Partial<IndexingOptions>} [options={}]
+ * @param {Partial<IndexingOptions>} [options={}] Default is `{}`
  * @returns {Search<T>}
  */
 export default function createSearch(options = {}) {
@@ -257,12 +254,14 @@ export default function createSearch(options = {}) {
 
   /**
    * Map of possible search terms -> document IDs
+   *
    * @type {SearchIndex}
    */
   let index = Object.create(null);
 
   /**
    * Map of document IDs -> original documents
+   *
    * @type {Record<string, T>}
    */
   let indexedDocuments = {};
@@ -289,9 +288,7 @@ export default function createSearch(options = {}) {
 
       fields
         .map((path) => unwrap(document, path))
-        .filter(/** @returns {value is Stringable} */ (value) =>
-          !!value?.toString
-        )
+        .filter(/** @returns {value is Stringable} */ (value) => !!value?.toString)
         .flatMap((value) => tokenizer(value.toString()))
         .map((token) => normalizer(token))
         .forEach((token) => {

@@ -38,7 +38,7 @@ export const Home = defineComponent({
         type="text"
         v-model="usernameModel"
       />
-      <button class="username-submit" variant="haptic" type="submit">
+      <button class="username-submit" data-variant="haptic" type="submit">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -167,16 +167,18 @@ export const List = defineComponent({
   },
 
   template: html`<header>
-      <nav fixed class="header">
-        <strong>
-          <img
-            src="./public/icon-192.png"
-            class="rounded-squircle shadow-high"
-            width="36"
-            height="36"
-            alt=""
-          />Stargaze
-        </strong>
+      <nav data-fixed class="header">
+        <section>
+          <strong>
+            <img
+              src="./public/icon-192.png"
+              class="rounded-squircle shadow-high"
+              width="36"
+              height="36"
+              alt=""
+            />Stargaze
+          </strong>
+        </section>
 
         <input
           @keydown.enter.stop="jumpToFirstResult($event.metaKey)"
@@ -190,19 +192,21 @@ export const List = defineComponent({
           v-model="searchTerm"
         />
 
-        <button @click="signOut()" class="sign-out-btn" variant="muted" type="button">
-          <img :src="avatarUrl" alt="" class="avatar" />
-          Leave
-        </button>
+        <section>
+          <button @click="signOut()" class="sign-out-btn" data-variant="muted" type="button">
+            <img :src="avatarUrl" alt="" class="avatar" />
+            Leave
+          </button>
+        </section>
       </nav>
     </header>
 
     <!-- Stars list -->
-    <main :has-fallback="fallbackState">
+    <main :data-has-fallback="fallbackState">
       <div>
         <template v-if="starredRepositories?.length">
           <div class="stars-header">
-            <small class="color-primary font-weight-medium" :aria-busy="isLoading">
+            <small class="caps-h" :aria-busy="isLoading">
               {{ starredRepositories.length }} items
             </small>
             <label>
@@ -230,17 +234,17 @@ export const List = defineComponent({
         </template>
       </div>
 
-      <div fallback-for="empty">
+      <div data-fallback-for="empty">
         <p>🫣</p>
         <p>Nothing to see here.</p>
       </div>
 
-      <div fallback-for="loading">
+      <div data-fallback-for="loading">
         <div aria-busy="true"></div>
         <p>Loading...</p>
       </div>
 
-      <div fallback-for="error">
+      <div data-fallback-for="error">
         <p>😵</p>
         <p>Failed to load your stars from GitHub.</p>
       </div>

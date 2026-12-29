@@ -191,13 +191,6 @@ export const List = defineComponent({
           type="search"
           v-model="searchTerm"
         />
-
-        <section>
-          <button @click="signOut()" class="sign-out-btn" data-variant="muted" type="button">
-            <img :src="avatarUrl" alt="" class="avatar" />
-            Leave
-          </button>
-        </section>
       </nav>
     </header>
 
@@ -248,6 +241,13 @@ export const List = defineComponent({
         <p>😵</p>
         <p>Failed to load your stars from GitHub.</p>
       </div>
+
+      <footer>
+        <button @click="signOut()" data-size="small" data-variant="muted" type="button">
+          <img :src="avatarUrl" alt="" class="avatar" />
+          Leave
+        </button>
+      </footer>
     </main>`,
 });
 
